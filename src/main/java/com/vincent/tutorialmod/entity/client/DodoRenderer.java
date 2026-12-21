@@ -36,7 +36,7 @@ public class DodoRenderer extends MobRenderer<Dodo, DodoRenderState, DodoModel> 
     @Override
     public void extractRenderState(Dodo entity, DodoRenderState state, float partialTicks) {
         // If there is information in the entity object, but the rendering needs it, this is NEEDED!
-        // e.g. the Ender Guardian showing its shulker inside - that is done using this!
+        // e.g. Ignis' blue and yellow texture - that is done using this!
         super.extractRenderState(entity, state, partialTicks);
 
         state.idleAnimationState.copyFrom(entity.idleAnimationState);
