@@ -50,35 +50,4 @@ public class TutorialModDataGen {
                 .add(Registries.ADVANCEMENT, ModAdvancements::new)
                 .add(ModRecipeProvider.create());
     }
-
-//    @SubscribeEvent
-//    public static void gatherClientData(GatherDataEvent.Client  event) {
-//        DataGenerator generator = event.getGenerator();
-//        PackOutput packOutput = generator.getPackOutput();
-//        var lookupProvider = event.getReloadableLookupProvider();
-//
-//        event.createWorldRegistryObjects(ModDataPackProvider.WORLD_BUILDER);
-//        event.createReloadableRegistryObjects(ModDataPackProvider.RELOADABLE_BUILDER);
-//
-//        generator.addProvider(true, new ModModelProvider(packOutput));
-//        generator.addProvider(true, new ModBlockTagsProvider(packOutput, lookupProvider));
-//        generator.addProvider(true, new ModItemTagsProvider(packOutput, lookupProvider));
-////        generator.addProvider(true, new LootTableProvider(packOutput, Collections.emptySet(),
-////                List.of(
-////                        new LootTableProvider.SubProviderEntry(ModBlockLootTableProvider::new, LootContextParamSets.BLOCK),
-////                        new LootTableProvider.SubProviderEntry(ModExtraLootProvider::new, LootContextParamSets.ALL_PARAMS),
-////                        new LootTableProvider.SubProviderEntry(ModEntityLootTableProvider::new, LootContextParamSets.ENTITY)
-////                ), lookupProvider));
-////        generator.addProvider(true, new ModRecipeProvider.Runner(packOutput, lookupProvider));
-////        generator.addProvider(true, new ModDataMapProvider(packOutput, lookupProvider));
-//        generator.addProvider(true, new ModEquipmentAssetProvider(packOutput));
-////        generator.addProvider(true, new ModDataPackProvider(packOutput, lookupProvider));
-//        generator.addProvider(true, new ModPaintingTagsProvider(packOutput, lookupProvider));
-//        generator.addProvider(true, new ModSoundsProvider(packOutput));
-//        generator.addProvider(true, new ModDamageTypeTagsProvider(packOutput, lookupProvider));
-////        generator.addProvider(true, new ModAdvancements(packOutput, lookupProvider));
-//        generator.addProvider(true, new ModVillagerTradeTags(packOutput, lookupProvider));
-//        generator.addProvider(true, new ModPOITags(packOutput, lookupProvider));
-//        generator.addProvider(true, new ModGlobalLootTableModifierProvider(packOutput, lookupProvider));
-//    }
 }
