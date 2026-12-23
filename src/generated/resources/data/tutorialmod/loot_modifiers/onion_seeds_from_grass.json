@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_table",
+  "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "minecraft:short_grass"
+  },
+  "priority": 10,
+  "table": "tutorialmod:extra/glm/onion_seeds"
+}
