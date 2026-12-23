@@ -1,8 +1,0 @@
-{
-  "remove": [
-    "tutorialmod:magic_block"
-  ],
-  "values": [
-    "#minecraft:incorrect_for_iron_tool"
-  ]
-}

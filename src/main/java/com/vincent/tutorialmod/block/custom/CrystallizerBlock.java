@@ -1,6 +1,5 @@
 package com.vincent.tutorialmod.block.custom;
 
-import com.mojang.serialization.MapCodec;
 import com.vincent.tutorialmod.block.entity.ModBlockEntities;
 import com.vincent.tutorialmod.block.entity.custom.CrystallizerBlockEntity;
 import net.minecraft.core.BlockPos;
@@ -35,16 +34,16 @@ public class CrystallizerBlock extends BaseEntityBlock {
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
-    public static final MapCodec<CrystallizerBlock> CODEC = simpleCodec(CrystallizerBlock::new);
+//    public static final MapCodec<CrystallizerBlock> CODEC = simpleCodec(CrystallizerBlock::new);
 
     public CrystallizerBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
+//    @Override
+//    protected MapCodec<? extends BaseEntityBlock> codec() {
+//        return CODEC;
+//    }
 
     /* FACING */
 

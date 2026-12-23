@@ -49,7 +49,7 @@ public class PedestalBlockEntityRenderer implements BlockEntityRenderer<Pedestal
         // Translate up / down / left / right
         poseStack.scale(0.5F, 0.5F, 0.5F);
         // Scale up / down (look bigger / smaller)
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.rotation));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.rotation));
         // Rotate some degress on the axis YP (Y positive)
 
         state.itemStackRenderState.submit(poseStack, submitNodeCollector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);

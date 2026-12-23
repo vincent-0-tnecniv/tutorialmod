@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "tutorialmod:nether_star_from_crystallizing_dirt"
+        "recipes": "tutorialmod:nether_star_from_crystallizing_dirt"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

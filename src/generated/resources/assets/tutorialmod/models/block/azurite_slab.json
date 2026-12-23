@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "tutorialmod:block/azurite_block",
-    "side": "tutorialmod:block/azurite_block",
-    "top": "tutorialmod:block/azurite_block"
-  }
-}

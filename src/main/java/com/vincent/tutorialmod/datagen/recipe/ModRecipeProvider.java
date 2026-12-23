@@ -1,43 +1,46 @@
 package com.vincent.tutorialmod.datagen.recipe;
 
+import com.vincent.tutorialmod.TutorialMod;
 import com.vincent.tutorialmod.block.ModBlocks;
 import com.vincent.tutorialmod.datagen.recipe.custom.CrystallizerRecipeBuilder;
 import com.vincent.tutorialmod.item.ModItems;
+import com.vincent.tutorialmod.potion.ModPotions;
 import com.vincent.tutorialmod.tags.ModTags;
 import com.vincent.tutorialmod.util.datagen.BaseRecipeProvider;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.core.registries.MultiRegistryBootstrap;
+import net.minecraft.data.recipes.BrewingRecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
+
+//@SubscribeEvent
+//public static void onBrewingRecipeRegister(RegisterBrewingRecipesEvent event) {
+//    PotionBrewing.Builder builder = event.getBuilder();
+//
+//    builder.addMix(Potions.AWKWARD, Items.DIRT, ModPotions.STINKY_POTION);
+//    builder.addMix(ModPotions.STINKY_POTION, Items.REDSTONE, ModPotions.STINKY_LONG_POTION);
+//    builder.addMix(ModPotions.STINKY_POTION, Items.GLOWSTONE_DUST, ModPotions.STINKY_STRONG_POTION);
+//}
 
 public class ModRecipeProvider extends BaseRecipeProvider {
-    public ModRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
+    public ModRecipeProvider(BootstrapContext<Recipe<?>> recipeContext, BootstrapContext<Advancement> advancementContext) {
+        super(recipeContext, advancementContext);
     }
 
-    public static class Runner extends RecipeProvider.Runner {
-        public Runner(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> registries) {
-            super(packOutput, registries);
-        }
-
-        @Override
-        protected RecipeProvider createRecipeProvider(HolderLookup.Provider provider, RecipeOutput recipeOutput) {
-            return new ModRecipeProvider(provider, recipeOutput);
-        }
-
-        @Override
-        public String getName() {
-            return "TutorialMod Recipes";
-        }
+    public static MultiRegistryBootstrap create() {
+        return RecipeProvider.asBootstrap(ModRecipeProvider::new);
     }
 
     @Override
@@ -87,6 +90,11 @@ public class ModRecipeProvider extends BaseRecipeProvider {
         woodFromLogs(ModBlocks.STRIPPED_DRIFTWOOD_WOOD, ModBlocks.STRIPPED_DRIFTWOOD_LOG);
 
         planksFromLog(ModBlocks.DRIFTWOOD_PLANKS, ModTags.Items.DRIFTWOOD_LOGS, 4);
+
+        for (Item potion : List.of(Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION)) {
+            BrewingRecipeBuilder.brewingMix(potion, Potions.AWKWARD, Blocks.DIRT.asItem(), ModPotions.STINKY_POTION)
+                    .save(output, TutorialMod.MOD_ID + ":brewing/" + getItemName(potion) + "_awkward_dirt");
+        }
     }
 
     private void createCrystallizerRecipe(RecipeCategory category, ItemLike ingredient, ItemLike result, int count, RecipeOutput output) {

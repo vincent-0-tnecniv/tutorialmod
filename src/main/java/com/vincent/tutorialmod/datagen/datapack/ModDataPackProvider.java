@@ -1,41 +1,50 @@
 package com.vincent.tutorialmod.datagen.datapack;
 
-import com.vincent.tutorialmod.TutorialMod;
+import com.vincent.tutorialmod.datagen.ModAdvancements;
 import com.vincent.tutorialmod.datagen.datapack.damage_type.ModDamageTypes;
 import com.vincent.tutorialmod.datagen.datapack.paintings.ModPaintings;
 import com.vincent.tutorialmod.datagen.datapack.sounds.ModJukeboxSongs;
+import com.vincent.tutorialmod.datagen.loot.ModBlockLootTableProvider;
+import com.vincent.tutorialmod.datagen.loot.ModEntityLootTableProvider;
+import com.vincent.tutorialmod.datagen.loot.ModExtraLootProvider;
+import com.vincent.tutorialmod.datagen.recipe.ModRecipeProvider;
 import com.vincent.tutorialmod.datagen.villager.datapack.ModTradeSets;
 import com.vincent.tutorialmod.datagen.villager.datapack.ModVillagerTrades;
 import com.vincent.tutorialmod.datagen.worldgen.ModBiomeModifiers;
-import com.vincent.tutorialmod.datagen.worldgen.ModConfiguredFeatures;
+import com.vincent.tutorialmod.datagen.worldgen.ModFeatures;
 import com.vincent.tutorialmod.datagen.worldgen.ModPlacedFeatures;
 import com.vincent.tutorialmod.datagen.worldgen.dimension.ModDimensions;
-import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
+import net.minecraft.data.loot.LootTableProvider;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
+import java.util.List;
 import java.util.Set;
-import java.util.concurrent.CompletableFuture;
 
-public class ModDataPackProvider extends DatapackBuiltinEntriesProvider {
+public class ModDataPackProvider {
 
-    public static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
+    public static final RegistrySetBuilder WORLD_BUILDER = new RegistrySetBuilder()
             .add(Registries.PAINTING_VARIANT, ModPaintings::bootstrap)
             .add(Registries.JUKEBOX_SONG, ModJukeboxSongs::bootstrap)
             .add(Registries.DAMAGE_TYPE, ModDamageTypes::bootstrap)
             .add(Registries.VILLAGER_TRADE, ModVillagerTrades::bootstrap)
             .add(Registries.TRADE_SET, ModTradeSets::bootstrap)
-            .add(Registries.CONFIGURED_FEATURE, ModConfiguredFeatures::bootstrap)
+            .add(Registries.FEATURE, ModFeatures::bootstrap)
             .add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap)
             .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModBiomeModifiers::bootstrap)
             .add(Registries.DIMENSION_TYPE, ModDimensions::bootstrapType)
             .add(Registries.LEVEL_STEM, ModDimensions::bootstrapStem);
 
+    public static final RegistrySetBuilder RELOADABLE_BUILDER = new RegistrySetBuilder()
+            .add(Registries.LOOT_TABLE, new LootTableProvider(Set.of(), List.of(
+                    new LootTableProvider.SubProviderEntry(ModBlockLootTableProvider::new, LootContextParamSets.BLOCK),
+                    new LootTableProvider.SubProviderEntry(ModEntityLootTableProvider::new, LootContextParamSets.ENTITY),
+                    new LootTableProvider.SubProviderEntry(ModExtraLootProvider::new, LootContextParamSets.ALL_PARAMS)
+            )))
+            .add(Registries.ADVANCEMENT, ModAdvancements::new)
+            .add(ModRecipeProvider.create());
 
-    public ModDataPackProvider(PackOutput output, CompletableFuture<Provider> registries) {
-        super(output, registries, BUILDER, Set.of(TutorialMod.MOD_ID));
-    }
+
 }

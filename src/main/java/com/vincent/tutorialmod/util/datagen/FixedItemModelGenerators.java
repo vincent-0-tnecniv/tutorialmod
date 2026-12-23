@@ -10,6 +10,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.neoforged.neoforge.registries.DeferredItem;
 
+import java.util.Map;
 import java.util.function.BiConsumer;
 
 public class FixedItemModelGenerators extends ItemModelGenerators {
@@ -33,10 +34,11 @@ public class FixedItemModelGenerators extends ItemModelGenerators {
     }
 
     public void generateTrimmableArmor(ResourceKey<EquipmentAsset> key, Item helmetItem, Item chestplateItem, Item leggingsItem, Item bootsItem, boolean hasDyedLayer){
-        this.generateTrimmableItem(helmetItem, key, ItemModelGenerators.TRIM_PREFIX_HELMET, hasDyedLayer);
-        this.generateTrimmableItem(chestplateItem, key, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, hasDyedLayer);
-        this.generateTrimmableItem(leggingsItem, key, ItemModelGenerators.TRIM_PREFIX_LEGGINGS, hasDyedLayer);
-        this.generateTrimmableItem(bootsItem, key, ItemModelGenerators.TRIM_PREFIX_BOOTS, hasDyedLayer);
+        this.generateTrimmableArmorSet(helmetItem, chestplateItem, leggingsItem, bootsItem, false, Map.of());
+//        this.generateTrimmableItem(, key, ItemModelGenerators.TRIM_PREFIX_HELMET, hasDyedLayer);
+//        this.generateTrimmableItem(chestplateItem, key, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, hasDyedLayer);
+//        this.generateTrimmableItem(leggingsItem, key, ItemModelGenerators.TRIM_PREFIX_LEGGINGS, hasDyedLayer);
+//        this.generateTrimmableItem(bootsItem, key, ItemModelGenerators.TRIM_PREFIX_BOOTS, hasDyedLayer);
     }
 
     public void generateTrimmableArmor(ResourceKey<EquipmentAsset> key, DeferredItem<Item> helmetItem, DeferredItem<Item> chestplateItem, DeferredItem<Item> leggingsItem, DeferredItem<Item> bootsItem, boolean hasDyedLayer) {

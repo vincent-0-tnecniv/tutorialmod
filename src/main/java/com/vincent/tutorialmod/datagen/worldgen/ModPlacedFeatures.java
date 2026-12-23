@@ -11,7 +11,7 @@ import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.*;
 
 import java.util.List;
@@ -32,12 +32,12 @@ public class ModPlacedFeatures {
             registerKey("goji_berry_bush_placed");
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
-        final var CF = context.lookup(Registries.CONFIGURED_FEATURE);
+        final var F = context.lookup(Registries.FEATURE);
         // This creates an association with configured features and their keys
 
         // Usually, for each placement, each thing points to something in the JSON file
         // For the actual "pointing", refer to the comments below
-        register(context, OVERWORLD_AZURITE_ORE_PLACED_KEY, CF.getOrThrow(ModConfiguredFeatures.OVERWORLD_AZURITE_ORE_KEY),
+        register(context, OVERWORLD_AZURITE_ORE_PLACED_KEY, F.getOrThrow(ModFeatures.OVERWORLD_AZURITE_ORE_KEY),
                 OrePlacements.commonOrePlacement(
                         12 // This is how many ores would be placed in one chunk
                         , HeightRangePlacement.triangle( // This is the placement pattern of the ore
@@ -49,7 +49,7 @@ public class ModPlacedFeatures {
                         80 // This is the maximum Y-level for the ore to generate
                 ))));
 
-        register(context, NETHER_AZURITE_ORE_PLACED_KEY, CF.getOrThrow(ModConfiguredFeatures.NETHER_AZURITE_ORE_KEY),
+        register(context, NETHER_AZURITE_ORE_PLACED_KEY, F.getOrThrow(ModFeatures.NETHER_AZURITE_ORE_KEY),
                 OrePlacements.commonOrePlacement(
                         12
                         , HeightRangePlacement.triangle(
@@ -59,7 +59,7 @@ public class ModPlacedFeatures {
                         80
                 ))));
 
-        register(context, END_AZURITE_ORE_PLACED_KEY, CF.getOrThrow(ModConfiguredFeatures.END_AZURITE_ORE_KEY),
+        register(context, END_AZURITE_ORE_PLACED_KEY, F.getOrThrow(ModFeatures.END_AZURITE_ORE_KEY),
                 OrePlacements.commonOrePlacement(
                         12
                         , HeightRangePlacement.triangle(
@@ -69,7 +69,7 @@ public class ModPlacedFeatures {
                         80
                 ))));
 
-        register(context, DRIFTWOOD_PLACED_KEY, CF.getOrThrow(ModConfiguredFeatures.DRIFTWOOD_KEY),
+        register(context, DRIFTWOOD_PLACED_KEY, F.getOrThrow(ModFeatures.DRIFTWOOD_KEY),
                 VegetationPlacements.treePlacement(
                         PlacementUtils.countExtra(3, 0.1f, 2),
                         // This means:
@@ -85,7 +85,7 @@ public class ModPlacedFeatures {
                         // or even on top of each other
                 ));
 
-        register(context, GOJI_BERRY_BUSH_PLACED_KEY, CF.getOrThrow(ModConfiguredFeatures.GOJI_BERRY_BUSH_KEY),
+        register(context, GOJI_BERRY_BUSH_PLACED_KEY, F.getOrThrow(ModFeatures.GOJI_BERRY_BUSH_KEY),
                 List.of(
                         RarityFilter.onAverageOnceEvery(32),
                         InSquarePlacement.spread(),
@@ -99,7 +99,7 @@ public class ModPlacedFeatures {
     }
 
     private static void register(BootstrapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key,
-                                 Holder<ConfiguredFeature<?, ?>> configuration, List<PlacementModifier> modifiers) {
+                                 Holder<Feature> configuration, List<PlacementModifier> modifiers) {
         context.register(key, new PlacedFeature(configuration, List.copyOf(modifiers)));
     }
 }

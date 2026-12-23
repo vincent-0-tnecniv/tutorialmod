@@ -34,6 +34,4 @@ public class FixedModelProvider extends ModelProvider {
     protected void registerModels(FixedBlockModelGenerators blockModels, FixedItemModelGenerators itemModels) {
         super.registerModels(blockModels, itemModels);
     }
-
-
 }

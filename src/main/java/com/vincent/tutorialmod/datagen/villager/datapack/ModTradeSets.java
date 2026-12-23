@@ -10,8 +10,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.trading.TradeSet;
 import net.minecraft.world.item.trading.VillagerTrade;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.Optional;
 
@@ -31,11 +31,11 @@ public class ModTradeSets {
 
     public static Holder.Reference<TradeSet> register(final BootstrapContext<TradeSet> context,
                                                       final ResourceKey<TradeSet> key, final TagKey<VillagerTrade> tag) {
-        return register(context, key, tag, ConstantValue.exactly(2f));
+        return register(context, key, tag, ContextIntProviders.exactly(2));
     }
 
     public static Holder.Reference<TradeSet> register(final BootstrapContext<TradeSet> context, final ResourceKey<TradeSet> key,
-                                                      final TagKey<VillagerTrade> tag, final NumberProvider numberProvider) {
+                                                      final TagKey<VillagerTrade> tag, final Holder<ContextIntProvider> numberProvider) {
         return context.register(key, new TradeSet(context.lookup(Registries.VILLAGER_TRADE).getOrThrow(tag),
                 numberProvider, false, Optional.of(key.identifier().withPrefix("trade_set/"))));
     }

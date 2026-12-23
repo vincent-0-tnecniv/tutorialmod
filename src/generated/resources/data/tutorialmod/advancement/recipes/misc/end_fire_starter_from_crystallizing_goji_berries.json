@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "tutorialmod:end_fire_starter_from_crystallizing_goji_berries"
+        "recipes": "tutorialmod:end_fire_starter_from_crystallizing_goji_berries"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

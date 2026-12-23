@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "tutorialmod:data_tablet_from_crystallizing_redstone"
+        "recipes": "tutorialmod:data_tablet_from_crystallizing_redstone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

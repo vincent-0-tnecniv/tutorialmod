@@ -17,6 +17,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -71,11 +72,11 @@ public class ModBlocks {
     public static final DeferredBlock<Block> AZURITE_PRESSURE_PLATE = registerBlock("azurite_pressure_plate",
             properties -> new PressurePlateBlock(BlockSetType.IRON, properties
                     .mapColor(MapColor.COLOR_BLUE).forceSolidOn().instrument(NoteBlockInstrument.BASS)
-                    .noCollision().strength(0.5f).pushReaction(PushReaction.DESTROY)));
+                    .noCollision().strength(0.5f).pushReaction(PushReaction.POPPED)));
 
     public static final DeferredBlock<Block> AZURITE_BUTTON = registerBlock("azurite_button",
             properties -> new ButtonBlock(BlockSetType.IRON, 20, properties
-                    .noCollision().strength(0.5f).pushReaction(PushReaction.DESTROY)));
+                    .noCollision().strength(0.5f).pushReaction(PushReaction.POPPED)));
 
     public static final DeferredBlock<Block> AZURITE_FENCE = registerBlock("azurite_fence",
             properties -> new FenceBlock(properties.strength(2f)
@@ -110,17 +111,17 @@ public class ModBlocks {
     public static final DeferredBlock<Block> ONION_CROP = registerBlockWithoutItem("onion_crop",
             properties -> new OnionCropBlock(properties
                     .randomTicks().instabreak().noCollision()
-                    .pushReaction(PushReaction.DESTROY).sound(SoundType.CROP)));
+                    .pushReaction(PushReaction.POPPED).sound(SoundType.CROP)));
 
     public static final DeferredBlock<Block> GOJI_BERRY_BUSH = registerBlockWithoutItem("goji_berry_bush",
             properties -> new GojiBerryBushBlock(properties
                     .randomTicks().noCollision()
-                    .pushReaction(PushReaction.DESTROY).sound(SoundType.SWEET_BERRY_BUSH)));
+                    .pushReaction(PushReaction.POPPED).sound(SoundType.SWEET_BERRY_BUSH)));
 
     public static final DeferredBlock<Block> RICE_CROP = registerBlockWithoutItem("rice_crop",
             properties -> new RiceCropBlock(properties
                     .randomTicks().instabreak().noCollision()
-                    .pushReaction(PushReaction.DESTROY).sound(SoundType.CROP)));
+                    .pushReaction(PushReaction.POPPED).sound(SoundType.CROP)));
 
     public static final DeferredBlock<Block> DRIFTWOOD_LOG = registerBlock("driftwood_log",
             properties -> new ModFlammableRotatedPillarBlock(properties.instrument(NoteBlockInstrument.BASS)
@@ -155,9 +156,9 @@ public class ModBlocks {
             });
 
     public static final DeferredBlock<Block> DRIFTWOOD_LEAVES = registerBlock("driftwood_leaves",
-            properties -> new UntintedParticleLeavesBlock(0.01f, ParticleTypes.CHERRY_LEAVES,
+            properties -> new UntintedParticleLeavesBlock(0.01f, ParticleTypes.CHERRY_LEAVES, AmbientLeavesBlockSoundPlayer.noAmbientSound(),
                     properties.strength(0.2f).randomTicks().sound(SoundType.GRASS).noOcclusion()
-                            .isValidSpawn(Blocks::ocelotOrParrot).ignitedByLava().pushReaction(PushReaction.DESTROY)) {
+                            .isValidSpawn(Blocks::ocelotOrParrot).ignitedByLava().pushReaction(PushReaction.POPPED)) {
                 @Override
                 public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
                     return 60;
@@ -177,10 +178,10 @@ public class ModBlocks {
     public static final DeferredBlock<Block> DRIFTWOOD_SAPLING = registerBlock("driftwood_sapling",
             properties -> new SaplingBlock(ModTreeGrowers.DRIFTWOOD, properties.mapColor(MapColor.PLANT)
                     .noCollision().randomTicks().instabreak().sound(SoundType.GRASS)
-                    .pushReaction(PushReaction.DESTROY)));
+                    .pushReaction(PushReaction.POPPED)));
     public static final DeferredBlock<Block> POTTED_DRIFTWOOD_SAPLING = registerBlockWithoutItem("potted_driftwood_sapling",
             properties -> new FlowerPotBlock(() -> ((FlowerPotBlock) Blocks.FLOWER_POT), DRIFTWOOD_SAPLING,
-                    properties.instabreak().noOcclusion().pushReaction(PushReaction.DESTROY)));
+                    properties.instabreak().noOcclusion().pushReaction(PushReaction.POPPED)));
 
     public static final DeferredBlock<Block> KAUPEN_PORTAL = registerBlock("kaupen_portal",
             properties -> new KaupenPortalBlock(properties.strength(3f)));
