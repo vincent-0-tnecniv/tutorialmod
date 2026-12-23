@@ -16,6 +16,8 @@ import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
+import static com.vincent.tutorialmod.block.ModBlocks.getRK;
+
 public class ModBlockTagsProvider extends BlockTagsProvider {
     public ModBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
         super(output, lookupProvider, TutorialMod.MOD_ID);
@@ -24,101 +26,95 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
-                .add(ModBlocks.AZURITE_BLOCK.getKey())
-                .add(ModBlocks.RAW_AZURITE_BLOCK.getKey())
-                .add(ModBlocks.AZURITE_ORE.getKey())
-                .add(ModBlocks.AZURITE_NETHER_ORE.getKey())
-                .add(ModBlocks.AZURITE_DEEPSLATE_ORE.getKey())
-                .add(ModBlocks.AZURITE_END_ORE.getKey())
-                .add(ModBlocks.MAGIC_BLOCK.getKey())
-                .add(ModBlocks.AZURITE_STAIRS.getKey())
-                .add(ModBlocks.AZURITE_SLAB.getKey())
-                .add(ModBlocks.PEDESTAL_BLOCK.getKey())
-                .add(ModBlocks.CRYSTALLIZER.getKey());
+                .add(getRK(ModBlocks.AZURITE_BLOCK))
+                .add(getRK(ModBlocks.RAW_AZURITE_BLOCK))
+                .add(getRK(ModBlocks.AZURITE_ORE))
+                .add(getRK(ModBlocks.AZURITE_NETHER_ORE))
+                .add(getRK(ModBlocks.AZURITE_DEEPSLATE_ORE))
+                .add(getRK(ModBlocks.AZURITE_END_ORE))
+                .add(getRK(ModBlocks.MAGIC_BLOCK))
+                .add(getRK(ModBlocks.AZURITE_STAIRS))
+                .add(getRK(ModBlocks.AZURITE_SLAB))
+                .add(getRK(ModBlocks.PEDESTAL_BLOCK))
+                .add(getRK(ModBlocks.CRYSTALLIZER));
 
         tag(BlockTags.NEEDS_IRON_TOOL)
-                .add(ModBlocks.AZURITE_DEEPSLATE_ORE.getKey());
+                .add(getRK(ModBlocks.AZURITE_DEEPSLATE_ORE));
 
         tag(BlockTags.NEEDS_DIAMOND_TOOL)
-                .add(ModBlocks.AZURITE_NETHER_ORE.getKey());
+                .add(getRK(ModBlocks.AZURITE_NETHER_ORE));
 
         tag(Tags.Blocks.NEEDS_NETHERITE_TOOL)
-                .add(ModBlocks.AZURITE_END_ORE.getKey());
+                .add(getRK(ModBlocks.AZURITE_END_ORE));
 
         tag(ModTags.Blocks.METAL_DETECTABLES)
                 .addTag(Tags.Blocks.ORES)
-                .add(ModBlocks.AZURITE_ORE.getKey())
-                .add(ModBlocks.AZURITE_DEEPSLATE_ORE.getKey())
-                .add(ModBlocks.AZURITE_END_ORE.getKey())
-                .add(ModBlocks.AZURITE_NETHER_ORE.getKey());
+                .add(getRK(ModBlocks.AZURITE_ORE))
+                .add(getRK(ModBlocks.AZURITE_DEEPSLATE_ORE))
+                .add(getRK(ModBlocks.AZURITE_END_ORE))
+                .add(getRK(ModBlocks.AZURITE_NETHER_ORE));
 
         // adding to non-block block sets is not STRICTLY necessary
         // however, still good to add as convention so that other mods, if needed,
         //  support the use of the non-block blocks
         tag(BlockTags.STAIRS)
-                .add(ModBlocks.AZURITE_STAIRS.getKey());
+                .add(getRK(ModBlocks.AZURITE_STAIRS));
         tag(BlockTags.SLABS)
-                .add(ModBlocks.AZURITE_SLAB.getKey());
+                .add(getRK(ModBlocks.AZURITE_SLAB));
         tag(BlockTags.PRESSURE_PLATES)
-                .add(ModBlocks.AZURITE_PRESSURE_PLATE.getKey());
+                .add(getRK(ModBlocks.AZURITE_PRESSURE_PLATE));
         tag(BlockTags.BUTTONS)
-                .add(ModBlocks.AZURITE_BUTTON.getKey());
+                .add(getRK(ModBlocks.AZURITE_BUTTON));
         tag(BlockTags.DOORS)
-                .add(ModBlocks.AZURITE_DOOR.getKey());
+                .add(getRK(ModBlocks.AZURITE_DOOR));
         tag(BlockTags.TRAPDOORS)
-                .add(ModBlocks.AZURITE_TRAPDOOR.getKey());
+                .add(getRK(ModBlocks.AZURITE_TRAPDOOR));
 
         // For a block family, these are MANDATORY
 //        tag(BlockTags.WOODEN_FENCES)
 //                .add(ModBlocks.AZURITE_FENCE));
         // For wooden fences, the above tag is needed as they don't connect to those that aren't
         tag(BlockTags.FENCES)
-                .add(ModBlocks.AZURITE_FENCE.getKey());
+                .add(getRK(ModBlocks.AZURITE_FENCE));
         tag(BlockTags.FENCE_GATES)
-                .add(ModBlocks.AZURITE_FENCE_GATE.getKey());
+                .add(getRK(ModBlocks.AZURITE_FENCE_GATE));
         tag(BlockTags.WALLS)
-                .add(ModBlocks.AZURITE_WALL.getKey());
+                .add(getRK(ModBlocks.AZURITE_WALL));
 
         tag(ModTags.Blocks.NEEDS_AZURITE_TOOL)
-                .add(ModBlocks.MAGIC_BLOCK.getKey())
+                .add(getRK(ModBlocks.MAGIC_BLOCK))
                 .addTag(BlockTags.NEEDS_IRON_TOOL);
 
         tag(ModTags.Blocks.INCORRECT_FOR_AZURITE_TOOL)
-                .remove(ModBlocks.MAGIC_BLOCK.getKey())
+                .remove(getRK(ModBlocks.MAGIC_BLOCK))
                 .addTag(BlockTags.INCORRECT_FOR_IRON_TOOL);
 
         tag(BlockTags.CROPS)
-                .add(ModBlocks.ONION_CROP.getKey());
+                .add(getRK(ModBlocks.ONION_CROP));
         // make blocks placable on farmland
         
         tag(BlockTags.LEAVES)
-                .add(ModBlocks.DRIFTWOOD_LEAVES.getKey());
+                .add(getRK(ModBlocks.DRIFTWOOD_LEAVES));
         tag(BlockTags.PLANKS)
-                .add(ModBlocks.DRIFTWOOD_PLANKS.getKey());
+                .add(getRK(ModBlocks.DRIFTWOOD_PLANKS));
         tag(BlockItemTags.LOGS_THAT_BURN.block())
-                .add(ModBlocks.DRIFTWOOD_LOG.getKey())
-                .add(ModBlocks.STRIPPED_DRIFTWOOD_LOG.getKey())
-                .add(ModBlocks.DRIFTWOOD_WOOD.getKey())
-                .add(ModBlocks.STRIPPED_DRIFTWOOD_WOOD.getKey());
+                .add(getRK(ModBlocks.DRIFTWOOD_LOG))
+                .add(getRK(ModBlocks.STRIPPED_DRIFTWOOD_LOG))
+                .add(getRK(ModBlocks.DRIFTWOOD_WOOD))
+                .add(getRK(ModBlocks.STRIPPED_DRIFTWOOD_WOOD));
         tag(BlockTags.FLOWER_POTS)
-                .add(ModBlocks.POTTED_DRIFTWOOD_SAPLING.getKey());
+                .add(getRK(ModBlocks.POTTED_DRIFTWOOD_SAPLING));
     }
 
     // Use these methods for any adding of vanilla blocks
 
     protected void addToTag(TagKey<Block> tag, Block block) {
-        ResourceKey<Block> key = block.builtInRegistryHolder().getKey();
-        if(key == null) {
-            throw new NullPointerException(block.getDescriptionId() + " not found in registry");
-        }
+        ResourceKey<Block> key = block.builtInRegistryHolder().key();
         tag(tag).add(key);
     }
 
     protected void addToTag(TagKey<Block> tag, List<Block> blocks) {
         for(Block block : blocks) {
-            if(block.builtInRegistryHolder().getKey() == null) {
-                throw new NullPointerException(block.getDescriptionId() + " not found in registry");
-            }
             addToTag(tag, block);
         }
     }

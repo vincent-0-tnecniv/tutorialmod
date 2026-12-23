@@ -94,15 +94,15 @@ public class ModItems {
     public static final DeferredItem<Item> DODO_SPAWN_EGG = ITEMS.registerItem("dodo_spawn_egg",
             properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.DODO.get())));
 
+    public static final DeferredItem<Item> WARTURTLE_SPAWN_EGG = ITEMS.registerItem("warturtle_spawn_egg",
+            properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.WARTURTLE.get())));
+
     public static ResourceKey<Item> getRK(Item item) {
         var key = BuiltInRegistries.ITEM.getResourceKey(item);
-        if(key.isEmpty()) {
-            throw new IllegalStateException("Item not found: " + item);
-        }
+        if(key.isEmpty()) throw new IllegalStateException("Item not found: " + item);
         return key.get();
     }
 
-    @Deprecated
     public static ResourceKey<Item> getRK(DeferredItem<Item> item) {
         return getRK(item.get());
     }

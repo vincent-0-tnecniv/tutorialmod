@@ -2,6 +2,7 @@ package com.vincent.tutorialmod.entity;
 
 import com.vincent.tutorialmod.TutorialMod;
 import com.vincent.tutorialmod.entity.custom.Dodo;
+import com.vincent.tutorialmod.entity.custom.Warturtle;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -21,11 +22,17 @@ public class ModEntities {
             ResourceKey.create(Registries.ENTITY_TYPE,
                     Identifier.fromNamespaceAndPath(TutorialMod.MOD_ID, "dodo"));
 
-    public static final Supplier<EntityType<Dodo>> DODO = create("dodo", Dodo::new, 1f, 2.5f, DODO_KEY);
+    public static final Supplier<EntityType<Dodo>> DODO = create("dodo", Dodo::new, MobCategory.CREATURE, 1f, 2.5f, DODO_KEY);
 
-    private static <T extends Entity> Supplier<EntityType<T>> create(String name, EntityType.EntityFactory<T> constructor, float width, float height, ResourceKey<EntityType<?>> key) {
+    public static final ResourceKey<EntityType<?>> WARTURTLE_KEY =
+            ResourceKey.create(Registries.ENTITY_TYPE,
+                    Identifier.fromNamespaceAndPath(TutorialMod.MOD_ID, "warturtle"));
+
+    public static final Supplier<EntityType<Warturtle>> WARTURTLE = create("warturtle", Warturtle::new, MobCategory.CREATURE, 2.5f, 1.5f, WARTURTLE_KEY);
+
+    private static <T extends Entity> Supplier<EntityType<T>> create(String name, EntityType.EntityFactory<T> constructor, MobCategory category, float width, float height, ResourceKey<EntityType<?>> key) {
         return ENTITY_TYPES.register(name,
-                () -> EntityType.Builder.of(constructor, MobCategory.CREATURE).sized(width, height).build(key));
+                () -> EntityType.Builder.of(constructor, category).sized(width, height).build(key));
     }
 
     public static void register(IEventBus eventBus) {

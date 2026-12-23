@@ -1,11 +1,11 @@
 package com.vincent.tutorialmod.entity.client;
 
+import com.vincent.tutorialmod.util.EntityUtils;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.util.Mth;
 
 public class DodoModel extends EntityModel<DodoRenderState> {
     private final ModelPart body;
@@ -182,10 +182,6 @@ public class DodoModel extends EntityModel<DodoRenderState> {
     }
 
     private void applyHeadRot(float headYaw, float headPitch) {
-        headYaw = Mth.clamp(headYaw, -30F, 30F);
-        headPitch = Mth.clamp(headPitch, -25F, 45F);
-
-        this.head.yRot = headYaw * ((float)Math.PI / 180f);
-        this.head.xRot = headPitch * ((float)Math.PI / 180f);
+        EntityUtils.applyHeadRot(this.head, headYaw, headPitch);
     }
 }

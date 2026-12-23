@@ -58,6 +58,7 @@ public class ModModelProvider extends FixedModelProvider {
         itemModels.generateFlatItem(ModItems.RADIATION_STAFF.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
 
         itemModels.generateFlatItem(ModItems.DODO_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.WARTURTLE_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
 
 //        blockModels.createTrivialCube(ModBlocks.AZURITE_BLOCK.get());
         // added with the block family

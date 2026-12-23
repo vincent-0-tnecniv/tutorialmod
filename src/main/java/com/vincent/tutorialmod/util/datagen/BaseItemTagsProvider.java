@@ -1,6 +1,5 @@
 package com.vincent.tutorialmod.util.datagen;
 
-import com.vincent.tutorialmod.item.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
@@ -13,18 +12,20 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
+import static com.vincent.tutorialmod.item.ModItems.getRK;
+
 public abstract class BaseItemTagsProvider extends ItemTagsProvider {
     public BaseItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, String modId) {
         super(output, lookupProvider, modId);
     }
 
     protected void addToTag(TagKey<Item> tag, Item item) {
-        ResourceKey<Item> key = ModItems.getRK(item);
+        ResourceKey<Item> key = getRK(item);
         tag(tag).add(key);
     }
 
     protected void addToTag(TagKey<Item> tag, DeferredItem<Item> item) {
-        tag(tag).add(item.getKey());
+        tag(tag).add(getRK(item));
     }
 
     protected void addToTag(TagKey<Item> tag, List<Item> items) {
@@ -133,7 +134,7 @@ public abstract class BaseItemTagsProvider extends ItemTagsProvider {
             } else {
                 try{
                     DeferredItem<Item> deferredItem = (DeferredItem<Item>) obj;
-                    tag(ItemTags.PICKAXES).add(ModItems.getRK(deferredItem.get()));
+                    tag(ItemTags.PICKAXES).add(getRK(deferredItem.get()));
                 } catch(ClassCastException e) {
                     throw new ClassCastException("Cannot cast " + obj + " to DeferredItem<Item>");
                 }
@@ -156,7 +157,7 @@ public abstract class BaseItemTagsProvider extends ItemTagsProvider {
             } else {
                 try{
                     DeferredItem<Item> deferredItem = (DeferredItem<Item>) obj;
-                    tag(ItemTags.SWORDS).add(ModItems.getRK(deferredItem.get()));
+                    tag(ItemTags.SWORDS).add(getRK(deferredItem.get()));
                 } catch(ClassCastException e) {
                     throw new ClassCastException("Cannot cast " + obj + " to DeferredItem<Item>");
                 }
@@ -179,7 +180,7 @@ public abstract class BaseItemTagsProvider extends ItemTagsProvider {
             } else {
                 try{
                     DeferredItem<Item> deferredItem = (DeferredItem<Item>) obj;
-                    tag(ItemTags.AXES).add(ModItems.getRK(deferredItem.get()));
+                    tag(ItemTags.AXES).add(getRK(deferredItem.get()));
                 } catch(ClassCastException e) {
                     throw new ClassCastException("Cannot cast " + obj + " to DeferredItem<Item>");
                 }
@@ -202,7 +203,7 @@ public abstract class BaseItemTagsProvider extends ItemTagsProvider {
             } else {
                 try{
                     DeferredItem<Item> deferredItem = (DeferredItem<Item>) obj;
-                    tag(ItemTags.SHOVELS).add(ModItems.getRK(deferredItem.get()));
+                    tag(ItemTags.SHOVELS).add(getRK(deferredItem.get()));
                 } catch(ClassCastException e) {
                     throw new ClassCastException("Cannot cast " + obj + " to DeferredItem<Item>");
                 }
@@ -225,7 +226,7 @@ public abstract class BaseItemTagsProvider extends ItemTagsProvider {
             } else {
                 try{
                     DeferredItem<Item> deferredItem = (DeferredItem<Item>) obj;
-                    tag(ItemTags.HOES).add(ModItems.getRK(deferredItem.get()));
+                    tag(ItemTags.HOES).add(getRK(deferredItem.get()));
                 } catch(ClassCastException e) {
                     throw new ClassCastException("Cannot cast " + obj + " to DeferredItem<Item>");
                 }

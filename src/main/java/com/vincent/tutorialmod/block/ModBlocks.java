@@ -238,7 +238,6 @@ public class ModBlocks {
         return key.get();
     }
 
-    @Deprecated
     public static ResourceKey<Block> getRK(DeferredBlock<Block> block) {
         var key = BuiltInRegistries.BLOCK.getResourceKey(block.get());
         if(key.isEmpty()) {

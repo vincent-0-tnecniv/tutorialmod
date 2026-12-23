@@ -41,7 +41,7 @@ public class ModEntityLootTableProvider extends EntityLootSubProvider {
         );
 
         // Without a loot table
-//        add(ModEntities.DODO.get(), LootTable.lootTable());
+        add(ModEntities.WARTURTLE.get(), LootTable.lootTable());
     }
 
     @Override

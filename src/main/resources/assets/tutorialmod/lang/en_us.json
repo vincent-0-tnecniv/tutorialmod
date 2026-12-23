@@ -81,6 +81,7 @@
   "item.tutorialmod.metal_detector.no_valuables": "No valuables found!",
 
   "item.tutorialmod.dodo_spawn_egg": "Dodo Spawn Egg",
+  "item.tutorialmod.warturtle_spawn_egg": "Warturtle Spawn Egg",
 
   "tooltip.tutorialmod.onion.tooltip": "Tastes like an Onion...",
   "tooltip.tutorialmod.magic_block.tooltip": "It's quite §9MAGICAL§r",
@@ -122,5 +123,6 @@
 
   "key.tutorialmod.kaupen": "Kaupen Key",
 
-  "entity.tutorialmod.dodo": "Dodo"
+  "entity.tutorialmod.dodo": "Dodo",
+  "entity.tutorialmod.warturtle": "Warturtle"
 }

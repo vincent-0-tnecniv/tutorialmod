@@ -2,24 +2,36 @@ package com.vincent.tutorialmod;
 
 import com.vincent.tutorialmod.datagen.ModAdvancements;
 import com.vincent.tutorialmod.datagen.ModBlockTransformers;
+import com.vincent.tutorialmod.datagen.ModEquipmentAssetProvider;
+import com.vincent.tutorialmod.datagen.ModModelProvider;
 import com.vincent.tutorialmod.datagen.datapack.damage_type.ModDamageTypes;
+import com.vincent.tutorialmod.datagen.datapack.paintings.ModPaintingTagsProvider;
 import com.vincent.tutorialmod.datagen.datapack.paintings.ModPaintings;
 import com.vincent.tutorialmod.datagen.datapack.sounds.ModJukeboxSongs;
+import com.vincent.tutorialmod.datagen.datapack.sounds.ModSoundsProvider;
 import com.vincent.tutorialmod.datagen.loot.ModBlockLootTableProvider;
 import com.vincent.tutorialmod.datagen.loot.ModEntityLootTableProvider;
+import com.vincent.tutorialmod.datagen.loot.ModGlobalLootTableModifierProvider;
 import com.vincent.tutorialmod.datagen.recipe.ModRecipeProvider;
+import com.vincent.tutorialmod.datagen.tags.ModBlockTagsProvider;
+import com.vincent.tutorialmod.datagen.tags.ModItemTagsProvider;
 import com.vincent.tutorialmod.datagen.villager.datapack.ModTradeSets;
 import com.vincent.tutorialmod.datagen.villager.datapack.ModVillagerTrades;
+import com.vincent.tutorialmod.datagen.villager.tags.ModPOITags;
+import com.vincent.tutorialmod.datagen.villager.tags.ModVillagerTradeTags;
 import com.vincent.tutorialmod.datagen.worldgen.ModBiomeModifiers;
 import com.vincent.tutorialmod.datagen.worldgen.ModFeatures;
 import com.vincent.tutorialmod.datagen.worldgen.ModPlacedFeatures;
 import com.vincent.tutorialmod.datagen.worldgen.dimension.ModDimensions;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
@@ -49,5 +61,28 @@ public class TutorialModDataGen {
                 )))
                 .add(Registries.ADVANCEMENT, ModAdvancements::new)
                 .add(ModRecipeProvider.create());
+    }
+
+    @SubscribeEvent
+    public static void gatherClientData(GatherDataEvent.Client event) {
+        DataGenerator generator = event.getGenerator();
+        PackOutput packOutput = generator.getPackOutput();
+        var lookupProvider = event.getReloadableLookupProvider();
+
+        generator.addProvider(true, new ModModelProvider(packOutput));
+        generator.addProvider(true, new ModBlockTagsProvider(packOutput, lookupProvider));
+
+        generator.addProvider(true, new ModItemTagsProvider(packOutput, lookupProvider));
+
+        generator.addProvider(true, new ModEquipmentAssetProvider(packOutput));
+        generator.addProvider(true, new ModPaintingTagsProvider(packOutput, lookupProvider));
+
+        generator.addProvider(true, new ModSoundsProvider(packOutput));
+        // generator.addProvider(true, new ModAdvancements(packOutput, lookupProvider));
+
+        generator.addProvider(true, new ModVillagerTradeTags(packOutput, lookupProvider));
+        generator.addProvider(true, new ModPOITags(packOutput, lookupProvider));
+
+        generator.addProvider(true, new ModGlobalLootTableModifierProvider(packOutput, lookupProvider));
     }
 }
