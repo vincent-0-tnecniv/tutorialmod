@@ -1,11 +1,14 @@
 package com.vincent.tutorialmod.entity.client;
 
 import com.google.common.collect.Maps;
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.vincent.tutorialmod.TutorialMod;
 import com.vincent.tutorialmod.entity.custom.Dodo;
 import com.vincent.tutorialmod.entity.variant.DodoVariant;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 
@@ -41,5 +44,17 @@ public class DodoRenderer extends MobRenderer<Dodo, DodoRenderState, DodoModel> 
 
         state.idleAnimationState.copyFrom(entity.idleAnimationState);
         state.variant = entity.getVariant();
+    }
+
+    @Override
+    public void submit(DodoRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
+
+        if (state.isBaby) {
+            poseStack.scale(0.45f, 0.45f, 0.45f);
+        } else {
+            poseStack.scale(1f, 1f, 1f);
+        }
+
+        super.submit(state, poseStack, submitNodeCollector, camera);
     }
 }
