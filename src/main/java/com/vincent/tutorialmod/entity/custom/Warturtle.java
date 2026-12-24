@@ -2,19 +2,22 @@ package com.vincent.tutorialmod.entity.custom;
 
 import com.vincent.tutorialmod.entity.ModEntities;
 import com.vincent.tutorialmod.item.ModItems;
+import com.vincent.tutorialmod.menu.custom.WarturtleMenu;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerListener;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -24,23 +27,40 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
+import org.w3c.dom.ranges.RangeException;
 
-public class Warturtle extends TamableAnimal {
+import java.util.List;
+
+public class Warturtle extends TamableAnimal implements ContainerListener, HasCustomInventoryScreen {
     public final AnimationState idleAnimationState = new AnimationState();
     private int idleAnimationTimeout = 0;
 
     public final AnimationState sittingTransitionAnimationState = new AnimationState();
     public final AnimationState sittingAnimationState = new AnimationState();
     public final AnimationState standingTransitionAnimationState = new AnimationState();
-    private static final Item ITEM_FOR_TAMING = Items.APPLE;
-    private static final Item ITEM_FOR_BREEDING = ModItems.ONION.get();
 
     public static final EntityDataAccessor<Long> LAST_POSE_TICK =
             SynchedEntityData.defineId(Warturtle.class, EntityDataSerializers.LONG);
 
+    public static final EntityDataAccessor<Boolean> HAS_TIER_1_CHEST =
+            SynchedEntityData.defineId(Warturtle.class, EntityDataSerializers.BOOLEAN);
+    public static final EntityDataAccessor<Boolean> HAS_TIER_2_CHEST =
+            SynchedEntityData.defineId(Warturtle.class, EntityDataSerializers.BOOLEAN);
+    public static final EntityDataAccessor<Boolean> HAS_TIER_3_CHEST =
+            SynchedEntityData.defineId(Warturtle.class, EntityDataSerializers.BOOLEAN);
+
+    protected SimpleContainer inventory;
+
+    private final int TIER_1_CHEST_SLOT = 2;
+    private final int TIER_2_CHEST_SLOT = 3;
+    private final int TIER_3_CHEST_SLOT = 4;
+
     public Warturtle(EntityType<? extends TamableAnimal> type, Level level) {
         super(type, level);
+        this.createInventory();
     }
+
+    private static final Item ITEM_FOR_BREEDING = ModItems.ONION.get();
 
     @Override
     protected void registerGoals() {
@@ -121,6 +141,22 @@ public class Warturtle extends TamableAnimal {
     protected void defineSynchedData(SynchedEntityData.Builder entityData) {
         super.defineSynchedData(entityData);
         entityData.define(LAST_POSE_TICK, 0L);
+
+        entityData.define(HAS_TIER_1_CHEST, false);
+        entityData.define(HAS_TIER_2_CHEST, false);
+        entityData.define(HAS_TIER_3_CHEST, false);
+    }
+
+    @Override
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putLong("LastPoseTick", this.entityData.get(LAST_POSE_TICK));
+
+        ValueOutput.TypedOutputList<ItemStackWithSlot> items = output.list("Items", ItemStackWithSlot.CODEC);
+        for (int i = 0; i < this.inventory.getContainerSize(); i++) {
+            ItemStack itemStack = this.inventory.getItem(i);
+            if (!itemStack.isEmpty()) items.add(new ItemStackWithSlot(i, itemStack));
+        }
     }
 
     @Override
@@ -129,12 +165,20 @@ public class Warturtle extends TamableAnimal {
         long postTick = input.getLongOr("LastPoseTick", 0);
         if (postTick > 0L) this.setPose(Pose.SITTING);
         this.setLastPoseTick(postTick);
-    }
 
-    @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
-        super.addAdditionalSaveData(output);
-        output.putLong("LastPoseTick", this.entityData.get(LAST_POSE_TICK));
+        this.createInventory();
+        for (ItemStackWithSlot item : input.listOrEmpty("Items", ItemStackWithSlot.CODEC))
+            if (item.isValidInContainer(this.inventory.getContainerSize()))
+                this.inventory.setItem(item.slot(), item.stack());
+
+        List<Integer> chestToSlotMap = List.of(0, TIER_1_CHEST_SLOT, TIER_2_CHEST_SLOT, TIER_3_CHEST_SLOT);
+        // This is, by the code, a list; but since the key is an integer, it is, by the application, a map
+        for (int i = 1; i <= 3; i++) {
+            int slotValue = chestToSlotMap.get(i);
+            if (inventory.getItem(slotValue).is(Items.CHEST) && !hasChest(i)) {
+                setChest(slotValue, true);
+            }
+        }
     }
 
     /* SITTING */
@@ -181,6 +225,8 @@ public class Warturtle extends TamableAnimal {
 
     /* RIGHT CLICK */
 
+    private static final Item ITEM_FOR_TAMING = Items.APPLE;
+
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack itemStack = player.getItemInHand(hand);
@@ -200,11 +246,113 @@ public class Warturtle extends TamableAnimal {
             return InteractionResult.SUCCESS;
         }
 
-        if (this.isTame() && hand == InteractionHand.MAIN_HAND && !isFood(itemStack)) {
+        if (isTame() && hand == InteractionHand.MAIN_HAND && !isFood(itemStack) && !player.isSecondaryUseActive()) {
             toggleSitting();
+            return InteractionResult.SUCCESS;
+        } else if(isTame()) {
+            this.openCustomInventoryScreen(player);
             return InteractionResult.SUCCESS;
         }
 
         return super.mobInteract(player, hand);
+    }
+
+    /* INVENTORY */
+
+    @Override
+    public void slotChanged(AbstractContainerMenu container, int voided, ItemStack itemStack) {
+        final List<Integer> slotValues = List.of(0, TIER_1_CHEST_SLOT, TIER_2_CHEST_SLOT, TIER_3_CHEST_SLOT);
+        for (int j = 1; j <= 3; j++) {
+            int slotValue = slotValues.get(j);
+            if (container.getSlot(slotValue).getItem().is(Items.CHEST) && !hasChest(j)) {
+                setChest(slotValue, true);
+            }
+            if (!container.getSlot(slotValue).getItem().is(Items.CHEST) && hasChest(j)) {
+                setChest(slotValue, false);
+                dropChestInventory(slotValue);
+            }
+        }
+    }
+
+    @Override
+    public void dataChanged(AbstractContainerMenu abstractContainerMenu, int i, int i1) {
+
+    }
+
+    @Override
+    protected void dropEquipment(ServerLevel level) {
+        super.dropEquipment(level);
+        Containers.dropContents(level(), this.blockPosition().above(1), inventory);
+    }
+
+    private static final List<List<Integer>> slotMap = List.of(List.of(5, 6, 7, 8), List.of(9, 10, 11, 12), List.of(13, 14, 15, 16));
+
+    private void dropChestInventory(int slot) {
+        List<Integer> droppingSlotNumbers = List.of();
+        if (slot == TIER_1_CHEST_SLOT)      droppingSlotNumbers = slotMap.get(0);
+        else if (slot == TIER_2_CHEST_SLOT) droppingSlotNumbers = slotMap.get(1);
+        else if (slot == TIER_3_CHEST_SLOT) droppingSlotNumbers = slotMap.get(2);
+        else throw new RangeException((short) -1, "Cannot give chest to a slot that doesn't exist!");
+
+        for (final int slotIndex : droppingSlotNumbers) {
+            Containers.dropItemStack(level(), getX(), getY(), getZ(), inventory.removeItem(slotIndex, 64));
+        }
+    }
+
+    public void setChest(int slot, boolean chested) {
+        switch (slot) {
+            case TIER_1_CHEST_SLOT -> this.entityData.set(HAS_TIER_1_CHEST, chested);
+            case TIER_2_CHEST_SLOT -> this.entityData.set(HAS_TIER_2_CHEST, chested);
+            case TIER_3_CHEST_SLOT -> this.entityData.set(HAS_TIER_3_CHEST, chested);
+            default -> throw new RangeException((short) -1, "Cannot give chest to a slot that doesn't exist!");
+        }
+    }
+
+    private boolean hasChest(int tierValue) {
+        return switch (tierValue) {
+            case 1 -> this.entityData.get(HAS_TIER_1_CHEST);
+            case 2 -> this.entityData.get(HAS_TIER_2_CHEST);
+            case 3 -> this.entityData.get(HAS_TIER_3_CHEST);
+            default -> throw new RangeException((short) -1, "Invalid tier value!");
+        };
+    }
+
+    public boolean hasT1Chest() { return hasChest(1); }
+    public boolean hasT2Chest() { return hasChest(2); }
+    public boolean hasT3Chest() { return hasChest(3); }
+
+    public final int getInventorySize() { return getInventorySize(4); }
+
+    public static int getInventorySize(int columns) { return columns*3+5; }
+
+    protected void createInventory() {
+        SimpleContainer container = this.inventory;
+        this.inventory = new SimpleContainer(this.getInventorySize());
+
+        if (container == null) return;
+        int i = Math.min(container.getContainerSize(), this.inventory.getContainerSize());
+        for (int j = 0; j < i; j++) {
+            ItemStack itemStack = container.getItem(j);
+            if (!itemStack.isEmpty()) this.inventory.setItem(j, itemStack.copy());
+        }
+    }
+
+    public boolean hasInventoryChanged(Container inventory) {
+        return this.inventory != inventory;
+    }
+
+    @Override
+    public void openCustomInventoryScreen(Player player) {
+        if (!this.level().isClientSide() && isTame()) {
+            ServerPlayer serverPlayer = (ServerPlayer) player;
+            if (serverPlayer.containerMenu != serverPlayer.inventoryMenu)
+                serverPlayer.closeContainer();
+
+            serverPlayer.openMenu(new SimpleMenuProvider((ix, playerInventory, _) -> {
+                AbstractContainerMenu menu = new WarturtleMenu(ix, playerInventory, this.inventory, this, 4);
+                menu.addSlotListener(Warturtle.this);
+                return menu;
+            }, this.getDisplayName()), buf -> buf.writeUUID(getUUID()));
+        }
     }
 }

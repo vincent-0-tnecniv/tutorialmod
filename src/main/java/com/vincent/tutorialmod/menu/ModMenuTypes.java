@@ -3,6 +3,7 @@ package com.vincent.tutorialmod.menu;
 import com.vincent.tutorialmod.TutorialMod;
 import com.vincent.tutorialmod.menu.custom.CrystallizerMenu;
 import com.vincent.tutorialmod.menu.custom.PedestalMenu;
+import com.vincent.tutorialmod.menu.custom.WarturtleMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
@@ -22,6 +23,9 @@ public class ModMenuTypes {
 
     public static final DeferredHolder<MenuType<?>, MenuType<CrystallizerMenu>> CRYSTALLIZER_MENU =
             registerMenuType("crystallizer_menu", CrystallizerMenu::new);
+
+    public static final DeferredHolder<MenuType<?>, MenuType<WarturtleMenu>> WARTURTLE_MENU =
+            registerMenuType("warturtle_menu", WarturtleMenu::create);
 
     private static <T extends AbstractContainerMenu> DeferredHolder<MenuType<?>, MenuType<T>> registerMenuType(String name, IContainerFactory<T> factory){
         return MENU_TYPES.register(name, () -> IMenuTypeExtension.create(factory));
