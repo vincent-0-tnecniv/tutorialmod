@@ -173,6 +173,11 @@ public class DodoModel extends EntityModel<DodoRenderState> {
 
     @Override
     public void setupAnim(DodoRenderState state) {
+        /*
+           This determines how the state affects the rendering of the model
+           Think about it - Minecraft has two part to render, the model (server side, just cubes)
+           and the texture (client side, having colors and even transparent)
+        */
         this.root().getAllParts().forEach(ModelPart::resetPose);
         this.applyHeadRot(state.yRot, state.xRot);
         // For head rotation, this is almost the same!

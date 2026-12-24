@@ -117,6 +117,11 @@ public class WarturtleModel extends EntityModel<WarturtleRenderState> {
         hidingAnimation.apply(state.hidingAnimationState, state.ageInTicks);
         emergeAnimation.apply(state.emergeAnimationState, state.ageInTicks);
         sittingAnimation.apply(state.sittingAnimationState, state.ageInTicks);
+
+        tier1.visible = state.hasT1Chest;
+        // The T1 chest is visible if and only if the render state (bound to the entity) has the chest
+        tier2.visible = state.hasT2Chest;
+        tier3.visible = state.hasT3Chest;
     }
 
     private void applyHeadRot(float headYaw, float headPitch) {

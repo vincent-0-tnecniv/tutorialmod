@@ -8,4 +8,8 @@ public class WarturtleRenderState extends LivingEntityRenderState {
     public final AnimationState hidingAnimationState = new AnimationState();
     public final AnimationState emergeAnimationState = new AnimationState();
     public final AnimationState sittingAnimationState = new AnimationState();
+
+    public boolean hasT1Chest = false;
+    public boolean hasT2Chest = false;
+    public boolean hasT3Chest = false;
 }
