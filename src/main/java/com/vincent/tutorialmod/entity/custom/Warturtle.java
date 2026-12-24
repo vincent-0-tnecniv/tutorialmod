@@ -22,11 +22,14 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerListener;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.WoolCarpetBlock;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -53,12 +56,16 @@ public class Warturtle extends TamableAnimal implements ContainerListener, HasCu
     public static final EntityDataAccessor<Boolean> HAS_TIER_3_CHEST =
             SynchedEntityData.defineId(Warturtle.class, EntityDataSerializers.BOOLEAN);
 
+    public static final EntityDataAccessor<ItemStack> DYE_STACK =
+            SynchedEntityData.defineId(Warturtle.class, EntityDataSerializers.ITEM_STACK);
+
     protected SimpleContainer inventory;
 
-    private final int ARMOR_SLOT = 0;
-    private final int TIER_1_CHEST_SLOT = 2;
-    private final int TIER_2_CHEST_SLOT = 3;
-    private final int TIER_3_CHEST_SLOT = 4;
+    private static final int ARMOR_SLOT = 0;
+    private static final int DYE_SLOT = 1;
+    private static final int TIER_1_CHEST_SLOT = 2;
+    private static final int TIER_2_CHEST_SLOT = 3;
+    private static final int TIER_3_CHEST_SLOT = 4;
 
     public Warturtle(EntityType<? extends TamableAnimal> type, Level level) {
         super(type, level);
@@ -150,6 +157,8 @@ public class Warturtle extends TamableAnimal implements ContainerListener, HasCu
         entityData.define(HAS_TIER_1_CHEST, false);
         entityData.define(HAS_TIER_2_CHEST, false);
         entityData.define(HAS_TIER_3_CHEST, false);
+
+        entityData.define(DYE_STACK, ItemStack.EMPTY);
     }
 
     @Override
@@ -184,6 +193,8 @@ public class Warturtle extends TamableAnimal implements ContainerListener, HasCu
                 setChest(slotValue, true);
             }
         }
+
+        this.entityData.set(DYE_STACK, this.inventory.getItem(DYE_SLOT));
     }
 
     /* SITTING */
@@ -282,6 +293,12 @@ public class Warturtle extends TamableAnimal implements ContainerListener, HasCu
         }
         if (container.getSlot(ARMOR_SLOT).getItem().isEmpty() && isWearingBodyArmor()) {
             setBodyArmorItem(ItemStack.EMPTY);
+        }
+        if (!container.getSlot(DYE_SLOT).getItem().isEmpty()) {
+            entityData.set(DYE_STACK, container.getSlot(DYE_SLOT).getItem());
+        }
+        if (container.getSlot(DYE_SLOT).getItem().isEmpty()) {
+            entityData.set(DYE_STACK, ItemStack.EMPTY);
         }
     }
 
@@ -397,5 +414,17 @@ public class Warturtle extends TamableAnimal implements ContainerListener, HasCu
 
     private void setBodyArmorItem(ItemStack itemStack) {
         this.setItemSlot(EquipmentSlot.BODY, itemStack);
+    }
+
+    /* DYEABLE */
+    @Nullable
+    private static DyeColor getDyeColor(ItemStack itemStack) {
+        Block block = Block.byItem(itemStack.getItem());
+        return block instanceof WoolCarpetBlock ? ((WoolCarpetBlock) block).getColor() : null;
+    }
+
+    @Nullable
+    public DyeColor getSwag() {
+        return getDyeColor(this.entityData.get(DYE_STACK));
     }
 }

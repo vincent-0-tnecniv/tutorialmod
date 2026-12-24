@@ -33,6 +33,7 @@ public class WarturtleRenderer extends MobRenderer<Warturtle, WarturtleRenderSta
         state.hasT3Chest = entity.hasT3Chest();
 
         state.armorItem = entity.getBodyArmorItem();
+        state.dyeColor = entity.getSwag();
     }
 
     @Override

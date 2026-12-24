@@ -5,6 +5,7 @@ import com.vincent.tutorialmod.entity.custom.Warturtle;
 import com.vincent.tutorialmod.item.custom.WarturtleArmorItem;
 import com.vincent.tutorialmod.menu.ModMenuTypes;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -41,7 +42,9 @@ public class WarturtleMenu extends AbstractContainerMenu {
         addSlot(new Slot(warturtleContainer, 0, 8, 63) {
             @Override public boolean mayPlace(ItemStack itemStack) { return itemStack.getItem() instanceof WarturtleArmorItem; }
         });
-        addSlot(new Slot(warturtleContainer, 1, 44, 63));
+        addSlot(new Slot(warturtleContainer, 1, 44, 63) {
+            @Override public boolean mayPlace(ItemStack itemStack) { return warturtle.hasArmorOn() && itemStack.is(ItemTags.WOOL_CARPETS); }
+        });
 
         addSlot(new Slot(warturtleContainer, 2, 72, 27) {
             @Override
