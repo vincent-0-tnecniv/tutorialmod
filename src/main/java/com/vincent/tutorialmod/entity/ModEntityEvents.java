@@ -33,5 +33,10 @@ public class ModEntityEvents {
         // register layers here
         event.registerLayerDefinition(ModModelLayerLocations.DODO, DodoModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayerLocations.WARTURTLE, WarturtleModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayerLocations.WARTURTLE_ARMOR, WarturtleModel::createBodyLayer);
+        // When the two model layers share a same method, what happens is that the armored warturtle actually has two renders on each:
+        // 1. The warturtle itself (obviously)
+        // 2. The armor of the turtle
+        // However, from an optim-POV, this might cause more lag when there are more armored warturtles in the region
     }
 }

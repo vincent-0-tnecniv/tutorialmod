@@ -12,6 +12,7 @@ import net.minecraft.resources.Identifier;
 public class WarturtleRenderer extends MobRenderer<Warturtle, WarturtleRenderState, WarturtleModel> {
     public WarturtleRenderer(EntityRendererProvider.Context context) {
         super(context, new WarturtleModel(context.bakeLayer(ModModelLayerLocations.WARTURTLE)), 0.8f);
+        this.addLayer(new WarturtleArmorRenderLayer(this, context.getModelSet()));
     }
 
     @Override
@@ -30,6 +31,8 @@ public class WarturtleRenderer extends MobRenderer<Warturtle, WarturtleRenderSta
         state.hasT1Chest = entity.hasT1Chest();
         state.hasT2Chest = entity.hasT2Chest();
         state.hasT3Chest = entity.hasT3Chest();
+
+        state.armorItem = entity.getBodyArmorItem();
     }
 
     @Override
