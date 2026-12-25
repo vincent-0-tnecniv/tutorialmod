@@ -6,6 +6,7 @@ import com.vincent.tutorialmod.item.ModItems;
 import com.vincent.tutorialmod.tags.ModTags;
 import com.vincent.tutorialmod.util.datagen.BaseItemTagsProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
@@ -29,9 +30,9 @@ public class ModItemTagsProvider extends BaseItemTagsProvider {
                 Items.COPPER_INGOT
             ));
         tag(ModTags.Items.TRANSFORMABLE_ITEMS)
-                .add(getRK(ModItems.AZURITE));
+                .add(ModItems.AZURITE.key());
         tag(ModTags.Items.AZURITE_REPAIRABLE)
-                .add(getRK(ModItems.AZURITE));
+                .add(ModItems.AZURITE.key());
 
         allTools(ModItems.AZURITE_SWORD, ModItems.AZURITE_PICKAXE, ModItems.AZURITE_AXE,
                 ModItems.AZURITE_SHOVEL, ModItems.AZURITE_HOE, ModItems.AZURITE_SPEAR);
@@ -40,23 +41,24 @@ public class ModItemTagsProvider extends BaseItemTagsProvider {
                 ModItems.AZURITE_LEGGINGS, ModItems.AZURITE_BOOTS, true);
 
         tag(ItemTags.BOW_ENCHANTABLE)
-                .add(getRK(ModItems.KAUPEN_BOW));
+                .add(ModItems.KAUPEN_BOW.key());
 
         tag(ItemTags.CREEPER_DROP_MUSIC_DISCS)
-                .add(getRK(ModItems.BAR_BRAWL_MUSIC_DISC));
+                .add(ModItems.BAR_BRAWL_MUSIC_DISC.key());
 
         tag(ItemTags.PLANKS)
-                .add(getRK(ModBlocks.DRIFTWOOD_PLANKS.asItem()));
+                .add(getRK(ModBlocks.DRIFTWOOD_PLANKS));
+        ModBlocks.DRIFTWOOD_LOG.key().cast(Registries.ITEM);
         tag(ItemTags.LOGS_THAT_BURN)
-                .add(getRK(ModBlocks.DRIFTWOOD_LOG.asItem()))
-                .add(getRK(ModBlocks.DRIFTWOOD_WOOD.asItem()))
-                .add(getRK(ModBlocks.STRIPPED_DRIFTWOOD_LOG.asItem()))
-                .add(getRK(ModBlocks.STRIPPED_DRIFTWOOD_WOOD.asItem()));
+                .add(getRK(ModBlocks.DRIFTWOOD_LOG))
+                .add(getRK(ModBlocks.DRIFTWOOD_WOOD))
+                .add(getRK(ModBlocks.STRIPPED_DRIFTWOOD_LOG))
+                .add(getRK(ModBlocks.STRIPPED_DRIFTWOOD_WOOD));
 
         tag(ModTags.Items.DRIFTWOOD_LOGS)
-                .add(getRK(ModBlocks.DRIFTWOOD_LOG.asItem()))
-                .add(getRK(ModBlocks.STRIPPED_DRIFTWOOD_LOG.asItem()))
-                .add(getRK(ModBlocks.DRIFTWOOD_WOOD.asItem()))
-                .add(getRK(ModBlocks.STRIPPED_DRIFTWOOD_WOOD.asItem()));
+                .add(getRK(ModBlocks.DRIFTWOOD_LOG))
+                .add(getRK(ModBlocks.STRIPPED_DRIFTWOOD_LOG))
+                .add(getRK(ModBlocks.DRIFTWOOD_WOOD))
+                .add(getRK(ModBlocks.STRIPPED_DRIFTWOOD_WOOD));
     }
 }

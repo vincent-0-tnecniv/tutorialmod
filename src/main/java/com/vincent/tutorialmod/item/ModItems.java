@@ -14,8 +14,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -122,6 +124,18 @@ public class ModItems {
     public static ResourceKey<Item> getRK(Item item) {
         var key = BuiltInRegistries.ITEM.getResourceKey(item);
         if(key.isEmpty()) throw new IllegalStateException("Item not found: " + item);
+        return key.get();
+    }
+
+    public static ResourceKey<Item> getRK(Block block) {
+        var key = BuiltInRegistries.ITEM.getResourceKey(block.asItem());
+        if(key.isEmpty()) throw new IllegalStateException("Item not found: " + block);
+        return key.get();
+    }
+
+    public static ResourceKey<Item> getRK(DeferredBlock<Block> block) {
+        var key = BuiltInRegistries.ITEM.getResourceKey(block.get().asItem());
+        if(key.isEmpty()) throw new IllegalStateException("Item not found: " + block);
         return key.get();
     }
 

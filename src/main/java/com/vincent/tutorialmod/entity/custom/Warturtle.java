@@ -125,7 +125,6 @@ public class Warturtle extends TamableAnimal implements ContainerListener, HasCu
     @Override
     public void tick() {
         super.tick();
-
         if (this.level().isClientSide()) this.setupAnimationState();
     }
 
