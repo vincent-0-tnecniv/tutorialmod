@@ -12,6 +12,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.SpawnPlacementTypes;
@@ -54,6 +55,8 @@ public class ModEvents {
         }
         if(event.getEntity() instanceof Player player && isHoldingSword(player) && isSwordNotAtCooldown(player)) {
             // player is holding with a sword - a parry
+            if (event.getAmount() >= 100) return;
+            if (event.getSource().is(DamageTypes.FELL_OUT_OF_WORLD) || event.getSource().is(DamageTypes.GENERIC_KILL)) return;
             event.setCanceled(true);
             player.getCooldowns().addCooldown(player.getWeaponItem(), 100);
             player.getMainHandItem().hurtAndBreak(15, player, player.getUsedItemHand());

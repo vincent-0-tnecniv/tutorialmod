@@ -22,6 +22,7 @@ import com.vincent.tutorialmod.datagen.villager.tags.ModVillagerTradeTags;
 import com.vincent.tutorialmod.datagen.worldgen.ModBiomeModifiers;
 import com.vincent.tutorialmod.datagen.worldgen.ModFeatures;
 import com.vincent.tutorialmod.datagen.worldgen.ModPlacedFeatures;
+import com.vincent.tutorialmod.datagen.worldgen.biome.ModBiomes;
 import com.vincent.tutorialmod.datagen.worldgen.dimension.ModDimensions;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
@@ -55,6 +56,7 @@ public class TutorialModDataGen {
                 .add(Registries.DIMENSION_TYPE, ModDimensions::bootstrapType)
                 .add(Registries.LEVEL_STEM, ModDimensions::bootstrapStem)
                 .add(Registries.BLOCK_TRANSFORMER, ModBlockTransformers::bootstrap)
+                .add(Registries.BIOME, ModBiomes::bootstrap)
                 .add(Registries.LOOT_TABLE, new LootTableProvider(Set.of(), List.of(
                         new LootTableProvider.SubProviderEntry(ModBlockLootTableProvider::new, LootContextParamSets.BLOCK),
                         new LootTableProvider.SubProviderEntry(ModEntityLootTableProvider::new, LootContextParamSets.ENTITY)

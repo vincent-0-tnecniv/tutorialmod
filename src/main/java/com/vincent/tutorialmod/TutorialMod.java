@@ -4,6 +4,8 @@ import com.mojang.logging.LogUtils;
 import com.vincent.tutorialmod.block.ModBlocks;
 import com.vincent.tutorialmod.block.entity.ModBlockEntities;
 import com.vincent.tutorialmod.data.ModDataComponents;
+import com.vincent.tutorialmod.datagen.worldgen.biome.ModBiomes;
+import com.vincent.tutorialmod.datagen.worldgen.biome.ModMaterialRules;
 import com.vincent.tutorialmod.datagen.worldgen.tree.ModFoliagePlacerTypes;
 import com.vincent.tutorialmod.datagen.worldgen.tree.ModTrunkPlacerTypes;
 import com.vincent.tutorialmod.effect.ModEffects;
@@ -26,12 +28,14 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import org.slf4j.Logger;
+import terrablender.api.MaterialRuleManager;
 
 import java.util.List;
 
@@ -43,7 +47,7 @@ public class TutorialMod {
 
     public TutorialMod(IEventBus modEventBus, ModContainer modContainer) {
         // Register the commonSetup method for modloading
-//        modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(this::commonSetup);
 
         NeoForge.EVENT_BUS.register(this);
 
@@ -73,6 +77,16 @@ public class TutorialMod {
         ModTrunkPlacerTypes.register(modEventBus);
         ModFoliagePlacerTypes.register(modEventBus);
         ModEntities.register(modEventBus);
+    }
+
+    private void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> {
+            ModBiomes.registerBiomes();
+
+            MaterialRuleManager.addRules(MaterialRuleManager.RuleCategory.OVERWORLD, MOD_ID, ModMaterialRules::makeModOverworldRules);
+            MaterialRuleManager.addRules(MaterialRuleManager.RuleCategory.NETHER, MOD_ID, ModMaterialRules::makeModNetherRules);
+            MaterialRuleManager.addRules(MaterialRuleManager.RuleCategory.END, MOD_ID, ModMaterialRules::makeModEndRules);
+        });
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {

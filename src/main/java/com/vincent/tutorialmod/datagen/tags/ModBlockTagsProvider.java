@@ -46,7 +46,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.AZURITE_END_ORE.key());
 
         tag(ModTags.Blocks.METAL_DETECTABLES)
-                .addTag(Tags.Blocks.ORES)
+                .addTag(Tags.BlockItems.ORES.block())
                 .add(ModBlocks.AZURITE_ORE.key())
                 .add(ModBlocks.AZURITE_DEEPSLATE_ORE.key())
                 .add(ModBlocks.AZURITE_END_ORE.key())
